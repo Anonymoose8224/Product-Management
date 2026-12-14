@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Product Management</h1>
+        <nav>
+            <button type="button" onclick="showSection('create-section')">Create Products</button>
+            <button type="button" onclick="showSection('read-section')">Read Products</button>
+            <button type="button" onclick="showSection('update-section')">Update Products</button>
+            <button type="button" onclick="showSection('delete-section')">Delete Products</button>
+        </nav>
+    </header>
+
+    <!--Create Product-->
+    <section id="create-section" class="card hidden">
+        <h2>Create Product</h2>
+        <form id="create-form">
+            <div class="form-group">
+                <input type="text" id="create-name" placeholder="Product Name" required />
+            </div>
+            <div class="form-group">
+                <input type="number" id="create-price" placeholder="Price" min="0" required />
+            </div>
+            <div>
+                <textarea id="create-description" rows="3" placeholder="Description" required></textarea>
+            </div>
+            <button type="submit" class="submit-button">Create Product</button>
+        </form>
+        <p id="create-status" class="status-message"></p>
+    </section>
+
+    <!--Read Product-->
+    <section id="read-section" class="card hidden">
+        <h2>Product List</h2>
+        <div class="refresh">
+            <button type="button" id="refresh-button" class="resfr-btn">Refresh</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody id="product-table-body"></tbody>
+        </table>
+        <p id="read-status" class="status-message"></p>
+    </section>
+
+    <!--Update Product-->
+    <section id="update-section" class="card hidden">
+        <h2>Update Product</h2>
+        <h3>Select a product to update:</h3>
+        <div id="update-list"></div>
+        <div id="update-form-wrapper" class="hidden">
+            <h3>Update Product Details</h3>
+            <form id="update-form">
+                <input type="hidden" id="update-id" />
+                <div class="form-group">
+                    <input type="text" id="update-name" placeholder="Product Name" required />
+                </div>
+                <div class="form-group">
+                    <input type="number" id="update-price" placeholder="Price" min="0" required />
+                </div>
+                <div class="form-group">
+                    <textarea id="update-description" rows="3" placeholder="Description" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Update Product</button>
+            </form>
+        </div>
+        <p id="update-status" class="status-message"></p>
+    </section>
+
+    <!--Delete Product-->
+    <section id="delete-section" class="card hidden">
+        <h2>Delete Product</h2>
+        <div id="delete-list"></div>
+        <p id="delete-status" class="status-message"></p>
+    </section>
+</body>
+</html>
